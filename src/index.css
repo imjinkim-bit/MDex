@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;600&display=swap");
+
+.font-source-serif {
+  font-family: "Source Serif 4", ui-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Save, Cancel, Clear 버튼 스타일 */
+button.save,
+button.cancel,
+button.save-location,
+button.clear {
+  border: 1px solid #5b47c7;
+  background-color: transparent;
+  color: #333;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+button.save:hover,
+button.cancel:hover,
+button.save-location:hover,
+button.clear:hover {
+  background-color: #f3f4f6;
+  border-color: #5b47c7;
+}
+
+
+/* Specific styles for buttons in FeedPage */
+.feed-page button.save,
+.feed-page button.cancel {
+  /* Add specific styles for FeedPage buttons here */
+}
+
+/* Specific styles for buttons in CreateEventPage */
+.create-event-page button.save,
+.create-event-page button.cancel {
+  /* Add specific styles for CreateEventPage buttons here */
+}
+
+/* Pill 버튼 기본 스타일 */
+button.pill {
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  color: #4b5563;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+button.pill:hover {
+  background-color: #f9fafb;
+  border-color: #a1a1aa;
+}
+
+button.pill.selected {
+  background-color: #f3f4f6;
+  border-color: #5b47c7;
+  color: #5b47c7;
+}
+
+/* 선택되지 않은 필터 버튼 스타일 */
+button.pill:not(.selected) {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+/* Save draft / Create event buttons */
+button.save-draft, button.create-event {
+  background-color: #333;
+  color: white;
+  border: 1px solid transparent;
+  padding: 0.75rem 1.5rem;
+  border-radius: 1rem;
+  transition: none;
+}
+
+button.save-draft:hover, button.create-event:hover {
+  background-color: #232426;
+  border-color: #444;
+}
+
+/* Add spacing between event groups */
+.group-divider {
+  margin-top: 2rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.group-divider .dayGroup {
+  margin-bottom: 1rem !important;
+}
+
+/* For the toggle switch (Unlimited / Set limit) */
+button.toggle-unlimited {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+button.toggle-unlimited.active {
+  background-color: #5b47c7;
+  color: white;
+  border-color: #5b47c7;
+}
+
+button.toggle-unlimited:hover {
+  background-color: #f9fafb;
+  border-color: #bbb;
+}
+
+/* 필터 버튼 스타일 (모드별 통합) */
+@media (prefers-color-scheme: light), (prefers-color-scheme: dark) {
+  button.pill {
+    border: 1px solid #e0e0e0 !important; /* softened to a lighter shade */
+  }
+
+  /* 라이트 모드 / 다크 모드 */
+  button.pill.selected {
+    background-color: #f3f4f6;
+    border-color: #5b47c7;
+    color: #5b47c7;
+  }
+
+  button.pill:not(.selected) {
+    background-color: #444;
+    color: #b0b0b0;
+  }
+  
+  /* Location Cancel Button */
+  .cancel {
+    border: none; /* No border */
+    background-color: transparent; /* Transparent background */
+  }
+
+  /* Hover Effect - Light Mode */
+  button.pill:hover {
+    background-color: #f4f4f4 !important; /* Softened background hover */
+    border-color: #a1a1aa !important;
+  }
+}
+/* 라이트 모드에서 스타일 */
+@media (prefers-color-scheme: light) {
+  button.filter-pill:not(.selected) {
+    border-color: #6b7280; /* 기본 테두리 색상 변경 */
+    color: #6b7280; /* 라이트 모드에서는 어두운 글자색 */
+    background-color: transparent; /* 투명 배경 */
+  }
+
+  /* 선택된 필터 버튼 스타일 */
+  button.filter-pill.selected {
+    background-color: #333537; /* 라이트 모드에서 선택된 버튼의 배경 */
+    border-color: transparent; /* 테두리 제거 */
+    color: white; /* 선택된 버튼 글자색을 흰색으로 설정 */
+  }
+
+  /* Hover 효과 - 라이트 모드에서 선택되지 않은 버튼 */
+  button.filter-pill:hover {
+    background-color: #f9fafb !important; /* 선택되지 않은 필터 버튼 hover */
+    border-color: #a1a1aa !important;
+  }
+
+  /* 라이트 모드에서 선택된 버튼 hover 시 글자색을 검정으로 설정 */
+  button.filter-pill.selected:hover {
+    color: #000000; /* 선택된 버튼 hover 시 글자색을 검정으로 설정 */
+  }
+}
+
+/* 다크 모드에서 스타일 */
+@media (prefers-color-scheme: dark) {
+  button.filter-pill:not(.selected) {
+    border-color: #6b7280; /* 기본 테두리 색상 변경 */
+    border-width: 0.5px; /* 테두리 두께를 얇게 설정 */
+    color: #ffffff; /* 다크 모드에서는 흰색 글자 */
+    background-color: transparent; /* 투명 배경 */
+  }
+
+  /* 선택된 필터 버튼 스타일 */
+  button.filter-pill.selected {
+    background-color: #f3f4f6; /* 다크 모드에서 선택된 버튼의 배경 */
+    border-color: transparent; /* 테두리 제거 */
+    color: #000000; /* 선택된 버튼 글자색을 검정색으로 설정 */
+  }
+
+  /* Hover 효과 - 다크 모드에서 선택되지 않은 버튼 */
+  button.filter-pill:hover {
+    background-color: #f9fafb !important; /* 선택되지 않은 필터 버튼 hover */
+    border-color: #a1a1aa !important;
+    color: #1e293b; /* 글자색을 검정색으로 설정 */
+  }
+
+  /* 다크 모드에서 선택된 버튼 hover 시 글자색을 검정으로 설정 */
+  button.filter-pill.selected:hover {
+    color: #000000; /* 선택된 버튼 hover 시 글자색을 검정으로 설정 */
+  }
+}

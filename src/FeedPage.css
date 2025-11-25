@@ -1,0 +1,9 @@
+/* FeedPage.css */
+.icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 20px; /* 고정 크기 */
+  height: 20px; /* 고정 크기 */
+}
+
